@@ -20,4 +20,4 @@ jobs:
         run: |
           curl -fsS --max-time 55 \
             -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
-            -X POST "${{ vars.APP_BASE_URL }}/api/cron/poll"
+            -X POST "${{ vars.APP_BASE_URL }}/api/cron/poll?src=github_actions"
