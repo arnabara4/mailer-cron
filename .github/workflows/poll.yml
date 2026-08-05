@@ -1,0 +1,23 @@
+name: poll
+
+# Reply / bounce / unsubscribe detection. Less time-sensitive than tick, so it runs
+# less often -- every 10 minutes is comfortably inside Gmail's historyId retention
+# (documented as valid "at least a week").
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: poll
+  cancel-in-progress: false
+
+jobs:
+  call:
+    runs-on: ubuntu-latest
+    steps:
+      - name: POST /api/cron/poll
+        run: |
+          curl -fsS --max-time 55 \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            -X POST "${{ vars.APP_BASE_URL }}/api/cron/poll"
